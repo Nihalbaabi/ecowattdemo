@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 142 72% 35%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 172 66% 40%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142 72% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --energy-green: 142 72% 35%;
+    --energy-green-glow: 142 72% 60%;
+    --energy-teal: 172 66% 40%;
+    --energy-orange: 25 95% 50%;
+    --energy-blue: 210 80% 50%;
+    --energy-purple: 270 60% 50%;
+    --energy-red: 0 72% 50%;
+    --energy-yellow: 45 93% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 150 10% 92%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 150 10% 92%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 150 10% 92%;
+
+    --primary: 142 72% 50%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 220 16% 18%;
+    --secondary-foreground: 150 10% 85%;
+
+    --muted: 220 14% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 172 66% 50%;
+    --accent-foreground: 220 20% 8%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 20%;
+    --input: 220 14% 20%;
+    --ring: 142 72% 50%;
+
+    --energy-green: 142 72% 50%;
+    --energy-green-glow: 142 72% 60%;
+    --energy-teal: 172 66% 50%;
+    --energy-orange: 25 95% 60%;
+    --energy-blue: 210 80% 60%;
+    --energy-purple: 270 60% 60%;
+    --energy-red: 0 72% 55%;
+    --energy-yellow: 45 93% 58%;
+
+    --glow-green: 0 0 20px hsl(142 72% 50% / 0.3);
+    --glow-teal: 0 0 20px hsl(172 66% 50% / 0.3);
+
+    --sidebar-background: 220 20% 6%;
+    --sidebar-foreground: 150 10% 85%;
+    --sidebar-primary: 142 72% 50%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 16% 14%;
+    --sidebar-accent-foreground: 150 10% 92%;
+    --sidebar-border: 220 14% 18%;
+    --sidebar-ring: 142 72% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-xl;
+    box-shadow: 0 4px 30px hsl(var(--primary) / 0.05);
+  }
+
+  .glow-border {
+    border: 1px solid hsl(var(--primary) / 0.3);
+    box-shadow: inset 0 0 20px hsl(var(--primary) / 0.05), var(--glow-green);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold font-mono tracking-tight;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .energy-bar {
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+    border-radius: 9999px;
+  }
+
+  .pulse-dot {
+    @apply w-2 h-2 rounded-full;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 8px hsl(var(--primary) / 0.6);
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 8px hsl(var(--primary) / 0.6);
+    }
+
+    50% {
+      opacity: 0.5;
+      box-shadow: 0 0 16px hsl(var(--primary) / 0.8);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  /* Strip Shadcn dialog portal restrictions */
+  div[role="dialog"],
+  div[data-state="open"] {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #printable-report,
+  #printable-report * {
+    visibility: visible;
+  }
+
+  #printable-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    height: auto;
+  }
+
+  @page {
+    margin: 1cm;
+  }
+}
